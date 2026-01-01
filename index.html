@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Interactive rating component</title>
+    <!-- font  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --orange-500: hsl(25, 97%, 53%);
+        --white: hsl(0, 100%, 100%);
+        --grey-500: hsl(217, 12%, 63%);
+        --grey-900: hsl(213, 19%, 18%);
+        --grey-910: hsl(212, 15%, 19%);
+
+        --grey-930: hsl(214, 23%, 12%);
+
+        --grey-950: hsl(216, 12%, 8%);
+      }
+      main {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        /* align-self: center; */
+        align-items: center;
+        background-color: var(--grey-950);
+        font-family: "Overpass", sans-serif;
+      }
+      .rating-container,
+      .thank-you-container {
+        border-radius: 1rem;
+        background: linear-gradient(135deg, var(--grey-900), var(--grey-930));
+        padding: 2rem 1.5rem;
+        width: 85%;
+        height: 42%;
+      }
+
+      .icon-star {
+        padding: 1rem;
+        border-radius: 50%;
+        background-color: var(--grey-910);
+      }
+      .rating-container h1,
+      .thank-you-container h1 {
+        color: var(--white);
+        line-height: 2;
+      }
+      .rating-container p,
+      .rating-container .num-container label,
+      .thank-you-container p {
+        color: var(--grey-500);
+      }
+      .rating-container .num-container {
+        display: flex;
+        justify-content: space-between;
+        margin: 2rem 0;
+      }
+      .rating-container .num-container input {
+        display: none;
+      }
+      .rating-container .num-container label {
+        /* border: 1px solid blue; */
+        padding: 1rem 1.2rem;
+
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background-color: var(--grey-900);
+      }
+      .rating-container .num-container input:checked + label,
+      .rating-container .num-container label:hover {
+        background-color: var(--orange-500);
+        color: var(--white);
+      }
+      .rating-container form input {
+        width: 100%;
+        padding: 0.8rem;
+        border-radius: 3rem;
+        background-color: var(--orange-500);
+        text-transform: uppercase;
+        letter-spacing: 0.2rem;
+        font-weight: 700;
+        border: none;
+      }
+      .rating-container form input:active {
+        background-color: var(--grey-500);
+      }
+      .rating-container form input:hover,
+      .rating-container .num-container label:hover {
+        cursor: pointer;
+      }
+
+      .thank-you-container {
+        position: absolute;
+        z-index: 5;
+        text-align: center;
+
+        visibility: hidden;
+      }
+      .thank-you-container .user-rating {
+        margin: 1rem auto;
+        width: 70%;
+        padding: 0.5rem 0;
+        background-color: var(--grey-900);
+        border-radius: 2rem;
+        color: var(--orange-500);
+        opacity: 0.7;
+      }
+      .thank-you-container .thank-you-note {
+        line-height: 1.5;
+      }
+
+      @media (min-width: 1000px) {
+        .rating-container,
+        .thank-you-container {
+          margin: 10% 20%;
+          width: 30%;
+          height: 48%;
+          padding: 2rem 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="rating-container">
+        <img class="icon-star" src="images/icon-star.svg" alt="" />
+        <h1>How did we do?</h1>
+        <p>
+          Please let us know how we did with your support request. All feedback
+          is appreciated to help us improve our offering!
+        </p>
+        <div class="num-container">
+          <input type="radio" name="rating" value="1" id="r1" />
+          <label for="r1">1</label>
+
+          <input type="radio" name="rating" value="2" id="r2" />
+          <label for="r2">2</label>
+
+          <input type="radio" name="rating" value="3" id="r3" />
+          <label for="r3">3</label>
+
+          <input type="radio" name="rating" value="4" id="r4" />
+          <label for="r4">4</label>
+
+          <input type="radio" name="rating" value="5" id="r5" />
+          <label for="r5">5</label>
+        </div>
+        <form action="">
+          <input id="submit-btn" type="submit" value="submit" />
+        </form>
+      </div>
+      <div class="thank-you-container">
+        <img
+          src="images/illustration-thank-you.svg"
+          alt="Thank You Illustration"
+        />
+        <p class="user-rating"></p>
+        <h1>Thank You!</h1>
+        <p class="thank-you-note">
+          We appreciate you taking the time to give a rating. If you ever need
+          more support, don't hesitatte to get in touch!
+        </p>
+      </div>
+    </main>
+
+    <script>
+      const submit__btn = document.querySelector("#submit-btn");
+      const thankyou__container = document.querySelector(
+        ".thank-you-container"
+      );
+      const thankyou__note = document.querySelector(".user-rating");
+
+      submit__btn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        const check__rating = document.querySelector(
+          "input[name='rating']:checked"
+        );
+        // console.log(check__rating.value);
+
+        if (check__rating) {
+          thankyou__container.style.visibility = "visible";
+
+          thankyou__note.textContent = `You selected ${check__rating.value} out of 5`;
+        } else {
+          alert("Please select a rating before submitting!");
+        }
+      });
+    </script>
+  </body>
+</html>
